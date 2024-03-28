@@ -119,7 +119,7 @@ class CurseforgePublisher(Publisher):
             )
 
             if res.status_code == 200:
-                logger.info("Published successfully")
+                logger.info("Published successfully, id=%s", json.loads(res.content)["id"])
             else:
                 logger.error("Publishing faild with error: %s, because: %s", res.status_code, res.reason)
         else:
