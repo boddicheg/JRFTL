@@ -7,7 +7,7 @@ import requests
 import json
 
 from building import BuiltMod, Loader
-from config import BASE_PATH, MODRINTH_ID
+from config import BASE_PATH, CURSEFORGE_ID, MODRINTH_ID
 
 logger = logging.getLogger("ModPublisher")
 
@@ -93,30 +93,42 @@ class CurseforgePublisher(Publisher):
         modloader_type = self.find_version_type("Modloader")
         return self.find_version_by_slug(loader.value, modloader_type)
 
+    def get_java_version_id(self, java_v: int) -> int:
+        java_type = self.find_version_type("Java")
+        return self.find_version(f'Java {java_v}', java_type)
+
     def publish(self, mod: BuiltMod, dry_run: bool):
-        breakpoint()
         versions = json.loads(mod.properties.compatible_versions)
         versions = list(map(self.get_mc_version_type_id, versions))
         loader = self.get_loader_type_id(mod.loader)
         versions.append(loader)
+        versions += map(self.get_java_version_id, [17, 18])
 
         data = {
             "changelog": self.get_changelog(mod),
-            "changelogType": "text",
+            "changelogType": "markdown",
             "gameVersions": versions,
             "releaseType": "release",
         }
         if not dry_run:
-            requests.post(
-                f"https://minecraft.curseforge.com/api/projects/{mod.properties.modid}/upload-file",
-                data={"metadata": data},
-                files={"file": mod.jarfile.read_bytes()},
+            res = requests.post(
+                f"https://minecraft.curseforge.com/api/projects/{CURSEFORGE_ID}/upload-file",
+                data={"metadata": json.dumps(data)},
+                files={"file": mod.jarfile.open("rb")},
                 headers={"X-API-Token": self.token},
             )
+
+            if res.status_code == 200:
+                logger.info("Published successfully")
+            else:
+                logger.error("Publishing faild with error: %s, because: %s", res.status_code, res.reason)
         else:
             logger.info("Publishing to Curseforge in DryRun mode")
             logger.info("curseforge json data")
             logger.info(data)
+            logger.info("File: %s", mod.jarfile)
+            if not mod.jarfile.exists():
+                logger.warn("File does not exist!")
 
 
 class ModrinthPublisher(Publisher):
@@ -125,10 +137,13 @@ class ModrinthPublisher(Publisher):
         self.token = environ["MODRINTH_TOKEN"]
 
     def publish(self, mod: BuiltMod, dry_run: bool):
-        compatible_versions = mod.properties.compatible_versions
+        compatible_versions = json.loads(mod.properties.compatible_versions)
+        version = mod.properties.modversion
+        loader = mod.loader.name
+        name = mod.properties.name
         modrinth_body = {
-            "name": mod.properties.modversion,
-            "version_number": mod.properties.modversion,
+            "name": f"{name} {loader} {version}",
+            "version_number": version,
             "changelog": self.get_changelog(mod),
             "dependencies": [],
             "game_versions": compatible_versions,
@@ -144,18 +159,26 @@ class ModrinthPublisher(Publisher):
             "Authorization": self.token,
         }
         if not dry_run:
-            requests.post(
+            res = requests.post(
                 "https://api.modrinth.com/v2/version",
                 data={"data": modrinth_data},
-                files={"file": mod.jarfile.read_bytes()},
+                files={"file": mod.jarfile.open("rb")},
                 headers=headers,
             )
+            if res.status_code == 200:
+                logger.info("Published successfully")
+            else:
+                logger.error("Publishing faild with error: %s, because %s", res.status_code, res.reason)
+                logger.info(res.content)
         else:
             logger.info("Publishing to Modrinth in DryRun mode")
             logger.info("Modrinth json data")
             logger.info(modrinth_data)
             logger.info("Modrinth Headers")
             logger.info(headers)
+            logger.info("File: %s", mod.jarfile)
+            if not mod.jarfile.exists():
+                logger.warn("File does not exist!")
 
 
 __publishers: dict[Target, Publisher] = {}

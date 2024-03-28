@@ -30,11 +30,15 @@ class GradleConfig:
         mc_version = self.props["mc_version"]
         mod_version = self.props["mod_version"]
         loader = self.loader.value
-        return f"{mod_id}-{mc_version}-{loader}-{mod_version}"
+        return f"{mod_id}-{mc_version}-{loader}-{mod_version}.jar"
 
     @property
     def modid(self) -> str:
         return self.props["mod_id"]
+
+    @property
+    def name(self) -> str:
+        return self.props["mod_name"]
 
     @property
     def modversion(self) -> str:
