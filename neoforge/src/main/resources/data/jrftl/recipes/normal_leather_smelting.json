@@ -1,0 +1,17 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "neoforge:not",
+            "value": {
+                "type": "jrftl:hard_mode"
+            }
+        }
+    ],
+    "type": "minecraft:smelting",
+    "ingredient": {
+        "item": "minecraft:rotten_flesh"
+    },
+    "result": "minecraft:leather",
+    "experience": 0.2,
+    "cookingtime": 200
+}

@@ -40,7 +40,7 @@ Creates the possibility to convert Rotten Flesh to leather
     # the modid of the dependency
     modId="neoforge" #mandatory
     # Does this dependency have to exist - if not, ordering below must be specified
-    mandatory=true #mandatory
+    type="required" #mandatory
     # The version range of the dependency
     versionRange="${neo_version_range}" #mandatory
     # An ordering relationship for the dependency - BEFORE or AFTER required if the relationship is not mandatory
@@ -50,7 +50,7 @@ Creates the possibility to convert Rotten Flesh to leather
 
 [[dependencies.${mod_id}]] #optional JEI dependency
     modId="jei"
-    mandatory=false
+    type="required"
     versionRange="${jei_version_range}"
     ordering="NONE"
     side="BOTH"
@@ -58,7 +58,7 @@ Creates the possibility to convert Rotten Flesh to leather
 # Here's another dependency
 [[dependencies.${mod_id}]]
     modId="minecraft"
-    mandatory=true
+    type="required"
     versionRange="${mc_version_range}"
     ordering="NONE"
     side="BOTH"

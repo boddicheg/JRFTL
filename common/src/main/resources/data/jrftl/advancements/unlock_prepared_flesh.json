@@ -1,0 +1,24 @@
+{
+    "criteria": {
+        "have_rotten_flesh": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": [
+                            "minecraft:rotten_flesh"
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+
+    "rewards": {
+        "recipes": [
+            "jrftl:prepared_flesh",
+            "jrftl:normal_leather_smelting",
+            "jrftl:normal_leather_smoking"
+        ]
+    }
+}

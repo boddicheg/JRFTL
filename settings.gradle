@@ -16,4 +16,4 @@ plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '0.7.0'
 }
 
-include("forge", "neoforge", "common")
+include "forge", "neoforge", "common"
