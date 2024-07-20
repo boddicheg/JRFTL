@@ -10,7 +10,7 @@ logger = logging.getLogger("ModPublisher")
 
 
 class Args(Tap):
-    prj: list[Loader] = [Loader.Forge, Loader.NeoForge]
+    prj: list[Loader] = [Loader.Forge, Loader.NeoForge, Loader.Fabric]
     """List of the subprojects to build and publish"""
 
     dry_run: bool = False

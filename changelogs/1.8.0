@@ -1,0 +1,4 @@
+* Support for Minecraft 1.21
+
+Also finally gave in and provide a Fabric version of this mod.
+The fabric version is currently missing the configurable "hard_mode" feature, for requiring 4x the rotten flesh per leather.

@@ -9,7 +9,7 @@ group = project.maven_group
 version = "${mod_version}"
 group = 'at.xander' // http://maven.apache.org/guides/mini/guide-naming-conventions.html
 base {
-    archivesName = "${mod_id}-${mc_version}-neoforge"
+    archivesName = "${mod_id}-${mc_version}-fabric"
 }
 
 repositories {

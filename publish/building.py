@@ -10,6 +10,7 @@ logger = logging.getLogger("ModPublisher")
 class Loader(Enum):
     Forge = "forge"
     NeoForge = "neoforge"
+    Fabric = "fabric"
 
 
 class GradleConfig:
