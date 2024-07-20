@@ -33,6 +33,7 @@ public class Config {
 	@SubscribeEvent
 	public static void onLoad(final ModConfigEvent configEvent) {
 		LogManager.getLogger().debug("Loaded JRFTL config file {}", configEvent.getConfig().getFileName());
-	}
+		LogManager.getLogger().debug("hard_mode={}", JRFTL.instance.isHardMode());
 
+	}
 }

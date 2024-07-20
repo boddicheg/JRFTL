@@ -36,12 +36,9 @@ public class JRFTLItems {
 		ITEMS.register(bus);
 		CONDITION_SERIALIZERS.register(bus);
 		bus.addListener(this::handleCreativeModeTabPopulation);
-//		bus.addListener(this::handleAdditionalModels);
 	}
 	
-//	private void handleAdditionalModels(ModelEvent.RegisterAdditional event) {
-//		event.register(ModelResourceLocation.(JRFTL.MODID, "prepared_flesh"));
-//	}
+
 	
 	private void handleCreativeModeTabPopulation(BuildCreativeModeTabContentsEvent event) {
 		if(event.getTabKey() == CreativeModeTabs.INGREDIENTS) {

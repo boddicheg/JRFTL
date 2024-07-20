@@ -21,7 +21,7 @@ public class JEIConfig implements IModPlugin {
 
 	@Override
 	public ResourceLocation getPluginUid() {
-		return new ResourceLocation(JRFTL.MODID, "jei_plugin");
+		return ResourceLocation.fromNamespaceAndPath(JRFTL.MODID, "jei_plugin");
 	}
 
 }

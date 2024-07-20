@@ -101,11 +101,16 @@ dependencies {
 	// http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
 	// http://www.gradle.org/docs/current/userguide/dependency_management.html
 
+    // ============== From MDK ==================
+    // Hack fix for now, force jopt-simple to be exactly 5.0.4 because Mojang ships that version, but some transitive dependencies request 6.0+ 
+    implementation('net.sf.jopt-simple:jopt-simple:5.0.4') { version { strictly '5.0.4' } }
+    // ============== End From MDK ==================
+
 	// compile against the JEI API but do not include it at runtime
-	// compileOnly(fg.deobf("mezz.jei:jei-${jei_mc_version}-common-api:${jei_version}"))
-	// compileOnly(fg.deobf("mezz.jei:jei-${jei_mc_version}-forge-api:${jei_version}"))
+	compileOnly("mezz.jei:jei-${jei_mc_version}-common-api:${jei_version}")
+	compileOnly("mezz.jei:jei-${jei_mc_version}-forge-api:${jei_version}")
 	// at runtime, use the full JEI jar
-	// runtimeOnly(fg.deobf("mezz.jei:jei-${jei_mc_version}-forge:${jei_version}"))
+	runtimeOnly("mezz.jei:jei-${jei_mc_version}-forge:${jei_version}")
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -134,9 +139,6 @@ tasks.named('jar', Jar).configure {
             'Implementation-Vendor'   : mod_authors
         ])
     }
-
-    // This is the preferred method to reobfuscate your jar file
-    finalizedBy 'reobfJar'
 }
 
 tasks.withType(JavaCompile).configureEach {

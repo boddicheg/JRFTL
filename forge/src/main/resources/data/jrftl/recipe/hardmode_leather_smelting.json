@@ -1,0 +1,14 @@
+{
+    "forge:condition": {
+        "type": "jrftl:hard_mode"
+    },
+    "type": "minecraft:smelting",
+    "ingredient": {
+        "item": "jrftl:prepared_flesh"
+    },
+    "result": {
+        "id": "minecraft:leather"
+    },
+    "experience": 0.2,
+    "cookingtime": 200
+}
