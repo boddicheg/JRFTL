@@ -1,4 +1,4 @@
-image: "gradle:jre14"
+image: "gradle:jre21"
 
 cache:
     key: cache-key
