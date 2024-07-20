@@ -1,11 +1,11 @@
 package at.xander.jrftl;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 
 import net.neoforged.neoforge.common.conditions.ICondition;
 
 public class ConditionHardMode implements ICondition {
-    public static final Codec<ConditionHardMode> CODEC = Codec.unit(ConditionHardMode::new);
+    public static final MapCodec<ConditionHardMode> CODEC = MapCodec.unit(ConditionHardMode::new);
 
 	@Override
 	public boolean test(IContext context) {
@@ -13,7 +13,7 @@ public class ConditionHardMode implements ICondition {
 	}
 
 	@Override
-	public Codec<? extends ICondition> codec() {
+	public MapCodec<? extends ICondition> codec() {
 		return CODEC;
 	}
 	

@@ -50,7 +50,7 @@ Creates the possibility to convert Rotten Flesh to leather
 
 [[dependencies.${mod_id}]] #optional JEI dependency
     modId="jei"
-    type="required"
+    type="optional"
     versionRange="${jei_version_range}"
     ordering="NONE"
     side="BOTH"

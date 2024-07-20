@@ -4,11 +4,13 @@
             "type": "jrftl:hard_mode"
         }
     ],
-    "type": "minecraft:smoking",
+    "type": "minecraft:smelting",
     "ingredient": {
         "item": "jrftl:prepared_flesh"
     },
-    "result": "minecraft:leather",
+    "result": { 
+		"id": "minecraft:leather"
+	},
     "experience": 0.2,
-    "cookingtime": 100
+    "cookingtime": 200
 }

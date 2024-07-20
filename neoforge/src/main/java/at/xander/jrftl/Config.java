@@ -1,14 +1,12 @@
 package at.xander.jrftl;
 
-import org.apache.logging.log4j.LogManager;
-
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 
-@Mod.EventBusSubscriber(modid = JRFTL.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = JRFTL.MODID, bus = EventBusSubscriber.Bus.MOD)
 public class Config {
 	private final ModConfigSpec.ConfigValue<Boolean> hardModeConfig;
 	public final ModConfigSpec conf;
@@ -33,7 +31,10 @@ public class Config {
 
 	@SubscribeEvent
 	public static void onLoad(final ModConfigEvent configEvent) {
-		LogManager.getLogger().debug("Loaded JRFTL config file {}", configEvent.getConfig().getFileName());
+		JRFTL.instance.logger.debug("Loaded JRFTL config file {}", configEvent.getConfig().getFileName());
+		JRFTL.instance.logger.debug("hard_mode={}", JRFTL.instance.isHardMode());
+
+
 	}
 
 }

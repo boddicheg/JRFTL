@@ -8,7 +8,9 @@
     "ingredient": {
         "item": "jrftl:prepared_flesh"
     },
-    "result": "minecraft:leather",
+    "result": {
+        "id": "minecraft:leather"
+    },
     "experience": 0.2,
     "cookingtime": 100
 }
