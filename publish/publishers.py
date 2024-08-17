@@ -51,13 +51,20 @@ class CurseforgePublisher(Publisher):
             ).json(),
         )
 
+        json.dump(self.cf_api_versions, open("versions.json", "w"))
+        json.dump(self.cf_api_version_types, open("version_types.json", "w"))
+
     def find_version_type(self, name: str) -> int:
         version_type = next(
             filter(
                 lambda vt: vt["name"] == name,
                 self.cf_api_version_types,
-            )
+            ),
+            None
         )
+        if version_type is None:
+            raise ValueError(f"Version Type {name} not found")
+        logger.info(f"Version type {name} = {version_type['id']}")
         return version_type["id"]
 
     def find_version(self, name: str, typ: int) -> int:
@@ -67,6 +74,7 @@ class CurseforgePublisher(Publisher):
                 self.cf_api_versions,
             )
         )
+        logger.info(f"Version {typ}: {name} = {version['id']}")
         return version["id"]
 
     def find_version_by_slug(self, slug: str, typ: int) -> int:
@@ -76,6 +84,7 @@ class CurseforgePublisher(Publisher):
                 self.cf_api_versions,
             )
         )
+        logger.info(f"Version {typ}: {slug} = {version['id']}")
         return version["id"]
 
     # Versions in the Curseforge API are (IMO) majorly broken
@@ -85,9 +94,14 @@ class CurseforgePublisher(Publisher):
     # But EACH major Minecraft version (1.20, 1.19, etc.) has its own TypeID.
     # So we have to find that first and then select the correct type
     def get_mc_version_type_id(self, mc_version: str) -> int:
-        major_mc_version = mc_version.rsplit(".", 1)[0]
+        if mc_version.count(".") > 1:
+            major_mc_version = mc_version.rsplit(".", 1)[0]
+        else:
+            major_mc_version = mc_version
         version_type_id = self.find_version_type(f"Minecraft {major_mc_version}")
-        return self.find_version(mc_version, version_type_id)
+        v = self.find_version(mc_version, version_type_id)
+        logger.info(f"MC {mc_version} = {v}")
+        return v
 
     def get_loader_type_id(self, loader: Loader) -> int:
         modloader_type = self.find_version_type("Modloader")
@@ -99,10 +113,11 @@ class CurseforgePublisher(Publisher):
 
     def publish(self, mod: BuiltMod, dry_run: bool):
         versions = json.loads(mod.properties.compatible_versions)
-        versions = list(map(self.get_mc_version_type_id, versions))
+        logger.info(f"compatible_versions = {versions}")
+        versions = [self.get_mc_version_type_id(v) for v in versions]
         loader = self.get_loader_type_id(mod.loader)
         versions.append(loader)
-        versions += map(self.get_java_version_id, [17, 18])
+        versions += map(self.get_java_version_id, [21])
 
         data = {
             "changelog": self.get_changelog(mod),
