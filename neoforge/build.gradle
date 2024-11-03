@@ -115,9 +115,11 @@ dependencies {
 	// http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
 	// http://www.gradle.org/docs/current/userguide/dependency_management.html
 
-    compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
-    compileOnly "mezz.jei:jei-${mc_version}-neoforge-api:${jei_version}"
-    runtimeOnly "mezz.jei:jei-${mc_version}-neoforge:${jei_version}"
+    // if(enable_jei) {
+    //     compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
+    //     compileOnly "mezz.jei:jei-${mc_version}-neoforge-api:${jei_version}"
+    //     runtimeOnly "mezz.jei:jei-${mc_version}-neoforge:${jei_version}"
+    // }
 }
 
 tasks.withType(ProcessResources).configureEach {

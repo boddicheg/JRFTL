@@ -3,9 +3,7 @@
         "type": "jrftl:hard_mode"
     },
     "type": "minecraft:smoking",
-    "ingredient": {
-        "item": "jrftl:prepared_flesh"
-    },
+    "ingredient": "jrftl:prepared_flesh",
     "result": {
         "id": "minecraft:leather"
     },

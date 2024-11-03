@@ -1,6 +1,7 @@
 package at.xander.jrftl;
 
 import at.xander.jrftl.handler.JRFTLItems;
+import net.minecraftforge.event.RegisterGameTestsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
@@ -18,13 +19,13 @@ public class JRFTL {
 
 	public final JRFTLItems items;
 
-	public JRFTL() {
-		IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+	public JRFTL(FMLJavaModLoadingContext ctx) {
+		IEventBus bus = ctx.getModEventBus();
 		bus.addListener(this::clientInit);
 		instance = this;
-		ModLoadingContext.get().registerConfig(Type.COMMON, config.conf);
+		ctx.registerConfig(Type.COMMON, config.conf);
 		// Register Item Registries at the end
-		items = new JRFTLItems(FMLJavaModLoadingContext.get());
+		items = new JRFTLItems(ctx);
 	}
 
 	private void clientInit(FMLClientSetupEvent e) {
