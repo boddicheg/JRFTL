@@ -5,7 +5,6 @@ import com.mojang.serialization.MapCodec;
 
 import at.xander.jrftl.ConditionHardMode;
 import at.xander.jrftl.JRFTL;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;

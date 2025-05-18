@@ -1,7 +1,6 @@
 package at.xander.jrftl;
 
 import at.xander.jrftl.handler.JRFTLItems;
-import net.minecraftforge.event.RegisterGameTestsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
