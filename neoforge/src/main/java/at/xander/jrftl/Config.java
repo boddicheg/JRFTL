@@ -6,7 +6,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 
-@EventBusSubscriber(modid = JRFTL.MODID, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = JRFTL.MODID)
 public class Config {
 	private final ModConfigSpec.ConfigValue<Boolean> hardModeConfig;
 	public final ModConfigSpec conf;

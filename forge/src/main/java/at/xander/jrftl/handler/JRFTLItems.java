@@ -13,6 +13,7 @@ import net.minecraft.world.item.Item;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.common.crafting.conditions.ICondition;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -53,9 +54,11 @@ public class JRFTLItems {
     // Init Function
 
     public JRFTLItems(FMLJavaModLoadingContext ctx) {
-        ITEMS.register(ctx.getModEventBus());
-        CONDITION_SERIALIZERS.register(ctx.getModEventBus());
-        ctx.getModEventBus().addListener(this::handleCreativeModeTabPopulation);
+        ITEMS.register(ctx.getModBusGroup());
+        CONDITION_SERIALIZERS.register(ctx.getModBusGroup());
+
+        // Register the commonSetup method for modloading
+        BuildCreativeModeTabContentsEvent.getBus(ctx.getModBusGroup()).addListener(this::handleCreativeModeTabPopulation);
     }
 
     private void handleCreativeModeTabPopulation(BuildCreativeModeTabContentsEvent event) {
