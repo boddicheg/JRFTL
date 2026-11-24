@@ -1,17 +1,25 @@
 package at.xander.jrftl;
 
 import net.fabricmc.api.ModInitializer;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
+import net.minecraft.resources.Identifier;
 
 public class JRFTL implements ModInitializer {
-	public static final String MODID = "jrftl";
+    public static final String MODID = "jrftl";
+    private static boolean hardMode;
 
-    public static final Logger LOGGER = LoggerFactory.getLogger(MODID);
+    @Override
+    public void onInitialize() {
+        hardMode = Config.loadHardMode();
+        ResourceConditions.register(HardModeCondition.TYPE);
+        JrftlItems.initialize();
+    }
 
-	@Override
-	public void onInitialize() {
-		JrftlItems.initialize();
-	}
+    static boolean isHardMode() {
+        return hardMode;
+    }
+
+    static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MODID, path);
+    }
 }

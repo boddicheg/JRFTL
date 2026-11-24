@@ -1,40 +1,24 @@
 {
-	"schemaVersion": 1,
-	"id": "${mod_id}",
-	"version": "${mod_version}",
-	"name": "${mod_name}",
-	"description": "This is an example description! Tell everyone what your mod is about!",
-	"authors": [
-		"${mod_authors}"
-	],
-	"contact": {
-		"sources": "https://gitlab.com/456Xander/JRFTL"
-	},
-	"license": "${mod_license}",
-	"icon": "assets/${mod_id}/icon.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"at.xander.jrftl.JRFTL"
-		],
-		"client": [
-			"at.xander.jrftl.JRFTLClient"
-		]
-	},
-	"mixins": [
-		"jrftl.mixins.json",
-		{
-			"config": "jrftl.client.mixins.json",
-			"environment": "client"
-		}
-	],
-	"depends": {
-		"fabricloader": ">=0.15.11",
-		"minecraft": "~1.21",
-		"java": ">=${java_version}",
-		"fabric-api": "*"
-	},
-	"suggests": {
-		"another-mod": "*"
-	}
+    "schemaVersion": 1,
+    "id": "${mod_id}",
+    "version": "${mod_version}",
+    "name": "${mod_name}",
+    "description": "Turn rotten flesh into leather using a furnace or smoker. Optional Hard Mode requires crafting Prepared Flesh first.",
+    "authors": ["${mod_authors}"],
+    "contact": {
+        "sources": "https://github.com/boddicheg/JRFTL"
+    },
+    "license": "${mod_license}",
+    "icon": "assets/${mod_id}/icon.png",
+    "environment": "*",
+    "entrypoints": {
+        "main": ["at.xander.jrftl.JRFTL"],
+        "client": ["at.xander.jrftl.JRFTLClient"]
+    },
+    "depends": {
+        "fabricloader": ">=${loader_version}",
+        "minecraft": "${mc_version}",
+        "java": ">=${java_version}",
+        "fabric-api": ">=${fabric_version}"
+    }
 }

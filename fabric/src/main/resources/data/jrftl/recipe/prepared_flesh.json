@@ -1,0 +1,21 @@
+{
+    "fabric:load_conditions": [
+        {
+            "condition": "jrftl:hard_mode",
+            "enabled": true
+        }
+    ],
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "pattern": [
+        "##",
+        "##"
+    ],
+    "key": {
+        "#": "minecraft:rotten_flesh"
+    },
+    "result": {
+        "id": "jrftl:prepared_flesh",
+        "count": 1
+    }
+}

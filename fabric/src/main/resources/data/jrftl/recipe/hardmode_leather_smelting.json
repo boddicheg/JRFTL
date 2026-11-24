@@ -1,0 +1,15 @@
+{
+    "fabric:load_conditions": [
+        {
+            "condition": "jrftl:hard_mode",
+            "enabled": true
+        }
+    ],
+    "type": "minecraft:smelting",
+    "ingredient": "jrftl:prepared_flesh",
+    "result": {
+        "id": "minecraft:leather"
+    },
+    "experience": 0.2,
+    "cookingtime": 200
+}

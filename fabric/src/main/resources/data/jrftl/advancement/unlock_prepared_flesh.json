@@ -1,0 +1,27 @@
+{
+    "fabric:load_conditions": [
+        {
+            "condition": "jrftl:hard_mode",
+            "enabled": true
+        }
+    ],
+    "criteria": {
+        "have_rotten_flesh": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": [
+                            "minecraft:rotten_flesh"
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    "rewards": {
+        "recipes": [
+            "jrftl:prepared_flesh"
+        ]
+    }
+}

@@ -1,4 +1,10 @@
 {
+    "fabric:load_conditions": [
+        {
+            "condition": "jrftl:hard_mode",
+            "enabled": false
+        }
+    ],
     "type": "minecraft:smoking",
     "ingredient": "minecraft:rotten_flesh",
     "result": {

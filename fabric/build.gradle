@@ -1,115 +1,63 @@
 plugins {
-	id 'fabric-loom' version "${loom_version}"
-	id 'maven-publish'
-    id 'idea'
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
-version = "${mod_version}"
-group = project.maven_group
+version = mod_version
+group = maven_group
 
-version = "${mod_version}"
-group = 'at.xander' // http://maven.apache.org/guides/mini/guide-naming-conventions.html
 base {
     archivesName = "${mod_id}-${mc_version}-fabric"
 }
 
-repositories {
-	maven {
-    	// location of the maven that hosts JEI files since January 2023
-    	name = "Jared's maven"
-    	url = "https://maven.blamejared.com/"
-	}
-	maven {
-		// location of a maven mirror for JEI files, as a fallback
-		name = "ModMaven"
-		url = "https://modmaven.dev"
-	}
+dependencies {
+    minecraft "com.mojang:minecraft:${mc_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
 }
 
 loom {
-	splitEnvironmentSourceSets()
-
-	mods {
-		"${mod_id}" {
-			sourceSet sourceSets.main
-			sourceSet sourceSets.client
-		}
-	}
-
-}
-
-dependencies {
-	// To change the versions see the gradle.properties file
-	minecraft "com.mojang:minecraft:${project.mc_version}"
-	mappings loom.officialMojangMappings()
-	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-
-	// Fabric API. This is technically optional, but you probably want it anyway.
-	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-	
-}
-
-processResources {
-    var replaceProperties = [
-            mod_id                    : mod_id, 
-            mod_name                  : mod_name, 
-            mod_license               : mod_license, 
-            mod_version               : mod_version,
-            mod_authors               : mod_authors,
-            jei_version_range         : jei_version_range,
-            java_version              : java_version
-    ]
-    inputs.properties replaceProperties
-
-	filesMatching("fabric.mod.json") {
-		expand replaceProperties
-	}
-}
-
-tasks.withType(JavaCompile).configureEach {
-	it.options.release = java_version as Integer
+    splitEnvironmentSourceSets()
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
 }
 
 java {
-	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
-	// if it is present.
-	// If you remove this line, sources will not be generated.
-	withSourcesJar()
-
-	sourceCompatibility = JavaVersion.VERSION_21
-	targetCompatibility = JavaVersion.VERSION_21
+    toolchain.languageVersion = JavaLanguageVersion.of(java_version)
+    withSourcesJar()
 }
 
-// jar {
-// 	from("LICENSE") {
-// 		rename { "${it}_${project.base.archivesName.get()}"}
-// 	}
-// }
+def sharedAssets = copySpec {
+    from rootProject.file('common/src/main/resources')
+    include 'assets/**'
+}
 
-// configure the maven publication
-// publishing {
-// 	publications {
-// 		create("mavenJava", MavenPublication) {
-// 			artifactId = project.archives_base_name
-// 			from components.java
-// 		}
-// 	}
-//
-// 	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
-// 	repositories {
-// 		// Add repositories to publish to here.
-// 		// Notice: This block does NOT have the same function as the block in the top level.
-// 		// The repositories here will be used for publishing your artifact, not for
-// 		// retrieving dependencies.
-// 	}
-// }
-
-sourceSets {
-    main {
-        resources {
-            srcDirs += [
-                project(':common').sourceSets.main.resources
-            ]
-        }
+processResources {
+    with sharedAssets
+    def metadata = [
+        mod_id        : mod_id,
+        mod_name      : mod_name,
+        mod_license   : mod_license,
+        mod_version   : mod_version,
+        mod_authors   : mod_authors,
+        java_version  : java_version,
+        mc_version    : mc_version,
+        loader_version: loader_version,
+        fabric_version: fabric_version
+    ]
+    inputs.properties metadata
+    filesMatching('fabric.mod.json') {
+        expand metadata
     }
+}
+
+jar {
+    from rootProject.file('LICENSE')
+}
+
+tasks.named('sourcesJar') {
+    with sharedAssets
 }

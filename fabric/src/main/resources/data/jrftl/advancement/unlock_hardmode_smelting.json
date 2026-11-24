@@ -1,0 +1,28 @@
+{
+    "fabric:load_conditions": [
+        {
+            "condition": "jrftl:hard_mode",
+            "enabled": true
+        }
+    ],
+    "criteria": {
+        "have_prepared_flesh": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": [
+                            "jrftl:prepared_flesh"
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    "rewards": {
+        "recipes": [
+            "jrftl:hardmode_leather_smelting",
+            "jrftl:hardmode_leather_smoking"
+        ]
+    }
+}

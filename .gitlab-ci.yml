@@ -1,4 +1,4 @@
-image: "gradle:8.8.0-jdk21"
+image: "eclipse-temurin:25-jdk"
 
 cache:
     key: cache-key
@@ -13,4 +13,4 @@ compile:
         untracked: false
         expire_in: 30 days
         paths:
-            - build/libs
+            - fabric/build/libs/
